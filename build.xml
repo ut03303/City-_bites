@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="CityBites" default="default" basedir=".">
+    <description>City Bites Food Ordering System</description>
+    
+    <property file="nbproject/project.properties"/>
+    
+    <target name="default" depends="compile,run" description="Build and run the project"/>
+    
+    <target name="init">
+        <mkdir dir="${build.classes.dir}"/>
+    </target>
+    
+    <target name="compile" depends="init" description="Compile the project">
+        <javac srcdir="${src.dir}" destdir="${build.classes.dir}" 
+               includeantruntime="false" release="11">
+            <compilerarg line="${javac.compilerargs}"/>
+        </javac>
+    </target>
+    
+    <target name="run" depends="compile" description="Run the project">
+        <java classname="${main.class}" classpath="${run.classpath}" fork="true"/>
+    </target>
+    
+    <target name="run-single" depends="compile" description="Run a single Java file">
+        <fail unless="run.class">Must select one file in the IDE or set run.class</fail>
+        <java classname="${run.class}" classpath="${run.classpath}" fork="true"/>
+    </target>
+    
+    <target name="clean" description="Clean build products">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+    
+    <target name="jar" depends="compile" description="Create JAR file">
+        <mkdir dir="${dist.dir}"/>
+        <jar destfile="${dist.dir}/${ant.project.name}.jar" basedir="${build.classes.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+            </manifest>
+        </jar>
+    </target>
+</project>
